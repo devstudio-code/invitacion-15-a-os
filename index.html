@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mis 15 Años - Kelly Iveth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Paleta Principal Interior */
+  --fondo-negro: #050505;
+  --rosa-tarjeta: #F6D3D2;
+  --rosa-suave: #FBF0EF;
+  --rosa-acento: #D88289;
+  --rosa-oscuro-texto: #8C434A;
+
+  /* Paleta Entrada Rosa & Glitter (Portada) */
+  --rosa-glitter-base: #E89BB0;
+  --rosa-glitter-oscuro: #B85B75;
+  --rosa-solapa-centro: #F5C6D3;
+  --rosa-sello-fondo: #FFF0F4;
+
+  /* Dorado Metálico */
+  --dorado: #D4AF37;
+  --dorado-brillo: #F7EAAD;
+  --dorado-oscuro: #927324;
+  --dorado-gradiente: linear-gradient(135deg, #F7EAAD 0%, #D4AF37 50%, #8A6D1D 100%);
+  
+  --texto-oscuro: #222222;
+  --texto-suave: #554446;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { 
+  overflow-x: hidden; 
+  background: var(--fondo-negro); 
+  -webkit-font-smoothing: antialiased;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  color: var(--texto-oscuro);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* CONTAINER TIPO SMARTPHONE */
+.telefono {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  background: var(--rosa-tarjeta);
+  overflow: hidden;
+  box-shadow: 0 0 50px rgba(212, 175, 55, 0.15), 0 20px 60px rgba(0,0,0,0.9);
+  position: relative;
+  border-radius: 0;
+  border: none;
+}
+
+@media (min-width: 480px) {
+  body { padding: 20px 0; }
+  .telefono {
+    border-radius: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    min-height: auto;
+  }
+}
+
+section { 
+  position: relative; 
+  padding: 45px 22px; 
+  text-align: center; 
+  overflow: hidden; 
+}
+
+/* ANIMACIONES AL HACER SCROLL */
+.animar-elemento {
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: opacity, transform;
+}
+
+.animar-elemento:nth-child(odd) { transform: translateX(-30px); }
+.animar-elemento:nth-child(even) { transform: translateX(30px); }
+
+.animar-elemento.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@keyframes flotacionInfinita {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+
+/* =========================================================
+   PORTADA PRINCIPAL — DISEÑO BASADO EN LA IMAGEN ENTREGADA
+   ========================================================= */
+#pantalla-bienvenida{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:#16070c;
+  transition:opacity 1s ease, visibility 1s ease;
+}
+.portada-stage{
+  position:relative;
+  width:100%;
+  max-width:440px;
+  height:100%;
+  overflow:hidden;
+  background:#e7a0b3;
+  box-shadow:0 0 50px rgba(0,0,0,.55);
+}
+#pantalla-bienvenida.ocultar{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.portada-fondo{
+  position:absolute;
+  inset:0;
+  background:#e7a0b3;
+}
+.portada-completa{
+  position:absolute;
+  inset:0;
+  background-image:url('portada_15.jpeg');
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+}
+.portada-mitad{
+  position:absolute;
+  top:0;
+  width:50.2%;
+  height:100%;
+  z-index:3;
+  background-image:url('portada_15.jpg');
+  background-size:200% 100%;
+  background-repeat:no-repeat;
+  transition:transform 1.35s cubic-bezier(.77,0,.175,1);
+  will-change:transform;
+}
+.portada-mitad.izquierda{
+  left:0;
+  background-position:left center;
+}
+.portada-mitad.derecha{
+  right:0;
+  background-position:right center;
+}
+#pantalla-bienvenida.abierto .portada-mitad.izquierda{
+  transform:translateX(-105%);
+}
+#pantalla-bienvenida.abierto .portada-mitad.derecha{
+  transform:translateX(105%);
+}
+#pantalla-bienvenida.abierto .portada-completa{
+  opacity:0;
+  transition:opacity .55s ease;
+}
+
+/* Botón invisible sobre el círculo "15" de la portada */
+.boton-15-portada{
+  position:absolute;
+  z-index:8;
+  top:52.25%;
+  left:50%;
+  width:154px;
+  height:154px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  border:2px solid rgba(247,234,173,.85);
+  background:rgba(255,255,255,.01);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  box-shadow:
+    0 0 0 5px rgba(212,175,55,.16),
+    0 0 28px rgba(247,234,173,.38);
+  animation:latido15 2.4s ease-in-out infinite;
+}
+.boton-15-portada::after{
+  content:"";
+  position:absolute;
+  inset:-13px;
+  border:1px solid rgba(255,255,255,.42);
+  border-radius:50%;
+  opacity:.75;
+  animation:onda15 2.4s ease-out infinite;
+}
+.boton-15-portada:active{
+  transform:translate(-50%,-50%) scale(.94);
+}
+#pantalla-bienvenida.abierto .boton-15-portada{
+  opacity:0;
+  pointer-events:none;
+  transform:translate(-50%,-50%) scale(.55);
+  transition:opacity .45s ease, transform .55s ease;
+}
+@keyframes latido15{
+  0%,100%{box-shadow:0 0 0 5px rgba(212,175,55,.16),0 0 28px rgba(247,234,173,.35)}
+  50%{box-shadow:0 0 0 10px rgba(212,175,55,.08),0 0 42px rgba(247,234,173,.62)}
+}
+@keyframes onda15{
+  0%{transform:scale(.88);opacity:.7}
+  70%{transform:scale(1.16);opacity:0}
+  100%{transform:scale(1.16);opacity:0}
+}
+
+/* Destello al tocar el botón */
+.destello-portada{
+  position:absolute;
+  z-index:9;
+  top:52.25%;
+  left:50%;
+  width:170px;
+  height:170px;
+  transform:translate(-50%,-50%) scale(.2);
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(247,234,173,.5) 18%,rgba(212,175,55,0) 68%);
+  opacity:0;
+}
+#pantalla-bienvenida.abriendo .destello-portada{
+  animation:destello .85s ease-out forwards;
+}
+@keyframes destello{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
+  25%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}
+}
+
+/* Partículas doradas */
+.particula{
+  position:absolute;
+  z-index:6;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(247,234,173,.85) 45%,rgba(212,175,55,0) 72%);
+  animation:flotarParticula linear infinite;
+}
+@keyframes flotarParticula{
+  0%{transform:translate3d(0,105vh,0) scale(.5);opacity:0}
+  15%{opacity:.9}
+  80%{opacity:.9}
+  100%{transform:translate3d(30px,-8vh,0) scale(1);opacity:0}
+}
+
+@media (max-width:479px){
+  .boton-15-portada{width:148px;height:148px}
+}
+@media (min-width:480px){
+  #pantalla-bienvenida{padding:20px 0}
+  .portada-stage{
+    height:calc(100vh - 40px);
+    border-radius:20px;
+    border:1px solid rgba(212,175,55,.3);
+  }
+}
+
+/* =========================================================
+   ESTILOS DE LA INVITACIÓN INTERIOR
+   ========================================================= */
+.eyebrow {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 4px;
+  font-size: 11px;
+  color: var(--dorado-oscuro);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.nombre-quinceanera {
+  font-family: 'Great Vibes', cursive;
+  font-size: 60px;
+  background: var(--dorado-gradiente);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.1;
+  margin: 10px 0;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+
+.subtitulo-15 {
+  font-family: 'Cinzel', serif;
+  font-size: 22px;
+  letter-spacing: 6px;
+  color: var(--rosa-oscuro-texto);
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.script-elegante {
+  font-family: 'Great Vibes', cursive;
+  font-size: 46px;
+  color: var(--rosa-oscuro-texto);
+  line-height: 1.1;
+  margin: 15px 0;
+}
+
+.script-elegante.dorado {
+  background: var(--dorado-gradiente);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.parrafo-emotivo {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--texto-suave);
+  margin: 15px 10px;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.linea-corona {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px auto 0;
+}
+
+.linea-corona::before, .linea-corona::after {
+  content: '';
+  width: 50px;
+  height: 1px;
+  background: var(--dorado-gradiente);
+}
+
+.marco-foto-xv {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+@media (min-width: 480px) {
+  .marco-foto-xv {
+    border-radius: 20px 20px 0 0;
+  }
+}
+
+.marco-foto-xv img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* REPRODUCTOR DE MÚSICA */
+.player-xv {
+  margin: 15px auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--rosa-suave);
+  padding: 10px 24px;
+  border-radius: 40px;
+  width: fit-content;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+.player-xv .play {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--dorado-gradiente);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  cursor: pointer;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(138, 109, 29, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.player-xv .play:hover { transform: scale(1.06); }
+.player-xv .mini { font-size: 15px; cursor: pointer; color: var(--texto-suave); }
+
+/* TARJETA PADRES */
+.tarjeta-cortejo {
+  background: var(--rosa-suave);
+  border-radius: 18px;
+  padding: 35px 20px;
+  position: relative;
+  margin-top: 25px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+}
+
+.tarjeta-cortejo h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--dorado-oscuro);
+  margin-top: 18px;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.tarjeta-cortejo p {
+  color: var(--texto-oscuro);
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+/* CALENDARIO */
+.calendario-contenedor {
+  position: relative;
+  padding: 10px 0;
+}
+
+.calendario {
+  display: flex; flex-wrap: wrap;
+  gap: 8px 0; max-width: 290px; margin: 0 auto;
+  font-family: 'Cinzel', serif; font-size: 13px; color: var(--texto-oscuro);
+}
+
+.calendario > div { width: 14.28%; text-align: center; padding: 4px 0; }
+.calendario .dia-nombre { font-size: 10px; color: var(--dorado-oscuro); font-weight: 700; }
+.calendario .marcado-xv {
+  background: var(--dorado-gradiente);
+  color: #fff;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  margin: -3px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(138, 109, 29, 0.4);
+  font-weight: bold;
+}
+
+.frase-xv {
+  font-style: italic;
+  font-size: 14px;
+  margin: 25px 0 20px;
+  color: var(--texto-suave);
+  padding: 0 10px;
+  line-height: 1.6;
+}
+
+/* CUENTA REGRESIVA SOBRE LA FOTO */
+.contenedor-foto-contador {
+  position: relative;
+  width: 100%;
+  margin-top: 25px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.contenedor-foto-contador img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.contador-seccion-xv {
+  position: absolute;
+  top: 85%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 88%;
+  background: rgba(245, 211, 213, 0.95);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #fff;
+  border: 1px solid rgba(247, 234, 173, 0.8);
+  border-radius: 16px;
+  padding: 18px 10px;
+  z-index: 10;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.timer-xv { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+.timer-xv div { min-width: 58px; border-left: 1px solid rgba(140, 67, 74, 0.2); }
+.timer-xv div:first-child { border-left: none; }
+.timer-xv .num { font-size: 26px; font-family: 'Cinzel', serif; color: var(--rosa-oscuro-texto); font-weight: 700; }
+.timer-xv .lbl { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--texto-oscuro); margin-top: 4px; font-weight: 600; }
+
+/* ITINERARIO ZIGZAG */
+.itinerario-cuadro-xv {
+  background-color: var(--rosa-suave);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 20px;
+  padding: 40px 10px;
+  position: relative;
+  margin: 20px 0 0;
+}
+
+.camino-serpiente {
+  position: relative;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.linea-serpiente-svg {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: calc(100% - 50px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.paso-serpiente {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  margin-bottom: 45px;
+  z-index: 2;
+  width: 100%;
+  transition: all 0.8s ease;
+}
+
+.paso-serpiente:last-child { margin-bottom: 0; }
+
+.paso-serpiente.izquierda { 
+  justify-content: flex-start; 
+  text-align: right; 
+  padding-right: calc(50% + 35px); 
+  padding-left: 10px;
+}
+
+.paso-serpiente.derecha { 
+  justify-content: flex-end; 
+  text-align: left; 
+  padding-left: calc(50% + 35px); 
+  padding-right: 10px;
+}
+
+.paso-serpiente .icono-wrapper-xv {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid var(--dorado);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  animation: flotacionInfinita 3s ease-in-out infinite;
+}
+
+.icono-wrapper-xv svg { width: 24px; height: 24px; fill: var(--dorado-oscuro); }
+.paso-serpiente .detalles-evento { width: 100%; display: flex; flex-direction: column; }
+.paso-serpiente .hora { font-family: 'Cinzel', serif; font-size: 15px; color: var(--texto-oscuro); font-weight: 700; }
+.paso-serpiente .evento { font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--dorado-oscuro); margin-top: 2px; font-weight: 700; }
+
+/* SECCIÓN UBICACIÓN EN ARCO */
+.tarjeta-arco-xv {
+  background: linear-gradient(160deg, #fbfafa 0%, #fbf9fa 100%);
+  color: #fff;
+  border-radius: 120px 120px 20px 20px;
+  padding: 55px 22px 35px;
+  position: relative;
+  margin-top: 25px;
+  border: 1px solid rgba(198, 160, 38, 0.4);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.tarjeta-arco-xv h3 { 
+  font-family: 'Great Vibes', cursive; 
+  font-size: 42px; 
+  font-weight: 400; 
+  margin: 5px 0; 
+  color: var(--rosa-oscuro-texto);
+}
+
+.tarjeta-arco-xv p { color: #050505; font-size: 14px; margin-bottom: 20px; line-height: 1.5; font-weight: 300; }
+
+.boton-xv {
+  display: inline-block;
+  background: var(--dorado-gradiente);
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-family: 'Cinzel', serif;
+  border: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(138, 109, 29, 0.3);
+  font-weight: 700;
+}
+
+.boton-xv:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(138, 109, 29, 0.5);
+}
+
+/* DRESS CODE Y NOTAS */
+.bloque-detalle-xv { margin-top: 35px; }
+.bloque-detalle-xv h3 { 
+  font-family: 'Great Vibes', cursive; 
+  font-size: 38px; 
+  color: var(--rosa-oscuro-texto); 
+  margin-bottom: 4px; 
+}
+.bloque-detalle-xv p { font-size: 14px; line-height: 1.6; color: var(--texto-suave); font-weight: 400; }
+
+/* ÁLBUM FOTOGRÁFICO */
+.seccion-oscura-xv {
+  background: linear-gradient(135deg, #ffffff 0%, #fdfdfd 100%);
+  color: #080808;
+  border-radius: 20px 20px 0 0;
+  border-top: 1px solid var(--dorado);
+  margin-top: 30px;
+}
+
+.seccion-oscura-xv p { color: #090909; font-weight: 300; }
+
+.qr-marco-xv {
+  width: 150px;
+  height: 150px;
+  background: #fff;
+  padding: 10px;
+  margin: 20px auto;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  border: 1px solid var(--dorado);
+}
+
+.qr-marco-xv img { width: 100%; height: 100%; object-fit: cover; }
+
+/* FORMULARIO RSVP */
+.campo-xv { text-align: left; margin-bottom: 20px; }
+.campo-xv label { display: block; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 1.5px; color: var(--dorado-oscuro); margin-bottom: 8px; font-weight: 700; }
+.campo-xv input[type=text] {
+  width: 100%;
+  border: none;
+  border-bottom: 1.5px solid var(--dorado);
+  background: transparent;
+  padding: 8px 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  color: var(--texto-oscuro);
+  transition: border-color 0.3s;
+}
+
+.campo-xv input[type=text]:focus { outline: none; border-color: var(--dorado-oscuro); }
+.opciones-xv label { display: flex; align-items: center; gap: 10px; font-size: 14px; margin-top: 8px; cursor: pointer; color: var(--texto-oscuro); }
+
+.enviar-btn-xv {
+  width: 100%;
+  background: var(--dorado-gradiente);
+  color: #fff;
+  border: none;
+  padding: 15px;
+  border-radius: 35px;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(138, 109, 29, 0.3);
+  font-weight: 700;
+}
+
+.enviar-btn-xv:hover {
+  box-shadow: 0 8px 20px rgba(138, 109, 29, 0.5);
+  transform: translateY(-2px);
+}
+
+footer {
+  padding: 30px 20px;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--texto-suave);
+  background: var(--rosa-tarjeta);
+}
+</style>
+</head>
+<body>
+
+<!-- PANTALLA DE PORTADA PRINCIPAL (INTERACTIVA CON BOTÓN) -->
+<div id="pantalla-bienvenida" aria-label="Portada de invitación de 15 años">
+  <div class="portada-stage">
+    <div class="portada-fondo"></div>
+    <div class="portada-completa" aria-hidden="true"></div>
+    <div class="portada-mitad izquierda" aria-hidden="true"></div>
+    <div class="portada-mitad derecha" aria-hidden="true"></div>
+
+    <!-- El círculo "15" de la imagen funciona como botón -->
+    <button class="boton-15-portada" type="button"
+            aria-label="Abrir invitación"
+            onclick="abrirInvitacion()"></button>
+
+    <div class="destello-portada" aria-hidden="true"></div>
+  </div>
+</div>
+
+<!-- REPRODUCTOR DE MÚSICA -->
+<audio id="musicaXV" loop preload="auto">
+  <source src="musica.mp4" type="audio/mpeg">
+</audio>
+
+<!-- DEFINICIÓN DE ÍCONOS VECTORIALES (SVG) -->
+<svg style="display:none">
+  <defs>
+    <g id="ic-corona">
+      <path d="M8 32 L14 12 L24 22 L32 8 L40 22 L50 12 L56 32 Z" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="6" y1="36" x2="58" y2="36" stroke="currentColor" stroke-width="3"/>
+    </g>
+    <g id="ic-misa">
+      <path d="M32 8 V40 M20 20 H44 M12 48 H52" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="ic-recepcion">
+      <path d="M16 48 V24 L32 12 L48 24 V48 H16 Z" stroke="currentColor" fill="none" stroke-width="2.5"/>
+      <path d="M28 48 V34 H36 V48" stroke="currentColor" fill="none" stroke-width="2"/>
+    </g>
+    <g id="ic-vals">
+      <path d="M24 16 C20 10 12 14 14 22 C16 30 32 42 32 42 C32 42 48 30 50 22 C52 14 44 10 40 16 C36 22 32 26 32 26 C32 26 28 22 24 16 Z" stroke="currentColor" fill="none" stroke-width="2.5"/>
+    </g>
+    <g id="ic-brindis">
+      <path d="M18 12 L28 32 V44 M12 44 H44 M46 12 L36 32 V44 M12 12 H24 M40 12 H52" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="ic-cena">
+      <circle cx="32" cy="32" r="16" stroke="currentColor" fill="none" stroke-width="2.5"/>
+      <path d="M10 20 V44 M14 20 V32 M54 20 V44 C54 44 50 36 50 20" stroke="currentColor" fill="none" stroke-width="2.5"/>
+    </g>
+    <g id="ic-fiesta">
+      <path d="M20 44 L32 12 L44 44 Z M16 44 H48" stroke="currentColor" fill="none" stroke-width="2.5"/>
+      <circle cx="32" cy="28" r="4" fill="currentColor"/>
+    </g>
+    <g id="ic-pastel">
+      <path d="M14 56 V38 C14 34 18 32 32 32 C46 32 50 34 50 38 V56 Z" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M14 47 C20 43 26 51 32 47 C38 43 44 51 50 47" stroke="currentColor" fill="none" stroke-width="2.5"/>
+      <path d="M32 32 V22 M26 26 C26 26 26 18 32 18 C38 18 38 26 38 26" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="telefono">
+
+  <!-- ============ 1. FOTO DE PORTADA INTERIOR ============ -->
+  <section id="portada" style="padding: 0;">
+    <div class="marco-foto-xv">
+      <img src="img1.jpeg" alt="Kelly Iveth - Mis 15 Años">
+    </div>
+  </section>
+
+  <!-- ============ INTRODUCCIÓN PRINCIPAL ============ -->
+  <section class="animar-elemento" style="padding-top: 20px; padding-bottom: 30px;">
+    <div class="eyebrow">Mis Quince Años</div>
+    <div class="subtitulo-15">XV</div>
+    <h1 class="nombre-quinceanera">Kelly Iveth</h1>
+    <p class="parrafo-emotivo">
+      "Hay momentos en la vida que son inolvidables, pero compartirlos con quienes más amas los hace verdaderamente mágicos. ¡Acompáñame a celebrar mis 15 años!"
+    </p>
+    <div class="linea-corona">
+      <svg width="22" height="18" viewBox="0 0 100 80"><use href="#ic-corona" fill="var(--dorado-oscuro)"/></svg>
+    </div>
+  </section>
+
+  <!-- ============ CONTROLES DE MÚSICA Y BENDICIÓN DE PADRES ============ -->
+  <section class="animar-elemento" style="padding-top: 0;">
+    <div class="player-xv" id="playerContainer">
+      <span class="mini">↻</span>
+      <span class="mini">⏮</span>
+      <button class="play" id="btnPlay" onclick="toggleMusica()">▶</button>
+      <span class="mini">⏭</span>
+      <span class="mini">⤨</span>
+    </div>
+    <div class="eyebrow" style="font-size: 9px; margin-top: 8px;">Dale play a mi tema favorito</div>
+
+    <div class="tarjeta-cortejo">
+      <p style="font-size: 14px; margin-bottom: 18px; color: var(--dorado-oscuro); font-style: italic; font-weight: 600;">
+        Con la bendición de Dios y el amor incondicional de mis padres:
+      </p>
+      
+      <h4>Mis Padres</h4>
+      <p>Christian Zenteno Montaño<br>Esther Marisol Tejerina Velasquez</p>
+    </div>
+  </section>
+
+  <!-- ============ CALENDARIO Y SEGUNDA FOTO CON CUENTA REGRESIVA ============ -->
+  <section class="animar-elemento" style="padding-top: 10px; padding-bottom: 20px;">
+    <div class="eyebrow">Guarda la fecha</div>
+    <div class="script-elegante">Septiembre 2026</div>
+    
+    <div class="calendario-contenedor">
+      <div class="calendario">
+        <div class="dia-nombre">Lun</div><div class="dia-nombre">Mar</div><div class="dia-nombre">Mié</div><div class="dia-nombre">Jue</div><div class="dia-nombre">Vie</div><div class="dia-nombre">Sáb</div><div class="dia-nombre">Dom</div>
+        <div></div><div>1</div><div>2</div><div>3</div><div>4</div><div class="marcado-xv">5</div><div>6</div>
+        <div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div><div>13</div>
+        <div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div>
+        <div>21</div><div>22</div><div>23</div><div>24</div><div>25</div><div>26</div><div>27</div>
+        <div>28</div><div>29</div><div>30</div><div></div><div></div><div></div><div></div>
+      </div>
+    </div>
+
+    <p class="frase-xv">
+      "Dejo atrás mi infancia para comenzar a escribir una nueva historia llena de sueños por cumplir."
+    </p>
+
+    <div class="contenedor-foto-contador animar-elemento">
+      <img src="img2.jpeg" alt="Kelly Iveth">
+      
+      <div class="contador-seccion-xv">
+        <div class="script-elegante dorado" style="font-size: 34px; margin: 0;">Faltan solo...</div>
+        <div class="timer-xv">
+          <div><div class="num" id="dias">00</div><div class="lbl">Días</div></div>
+          <div><div class="num" id="horas">00</div><div class="lbl">Horas</div></div>
+          <div><div class="num" id="mins">00</div><div class="lbl">Min</div></div>
+          <div><div class="num" id="segs">00</div><div class="lbl">Seg</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ITINERARIO EN ZIGZAG ============ -->
+  <section class="animar-elemento" style="padding-top: 10px;">
+    <div class="script-elegante">Programa de la Noche</div>
+    
+    <div class="itinerario-cuadro-xv">
+      <div class="camino-serpiente">
+        <svg class="linea-serpiente-svg" viewBox="0 0 100 520" preserveAspectRatio="none">
+          <path d="M50,0 C110,45 110,55 50,105 C-10,155 -10,165 50,215 C110,265 110,275 50,325 C-10,375 -10,385 50,435 C110,485 110,495 50,520" 
+                fill="none" 
+                stroke="#D4AF37" 
+                stroke-width="2" 
+                stroke-dasharray="4,4"/>
+        </svg>
+
+        <div class="paso-serpiente izquierda animar-elemento">
+          <div class="icono-wrapper-xv">
+            <svg viewBox="0 0 64 64"><use href="#ic-recepcion"/></svg>
+          </div>
+          <div class="detalles-evento">
+            <div class="hora">7:00 PM</div>
+            <div class="evento">Invitación</div>
+          </div>
+        </div>
+
+        <div class="paso-serpiente derecha animar-elemento">
+          <div class="icono-wrapper-xv">
+            <svg viewBox="0 0 64 64"><use href="#ic-cena"/></svg>
+          </div>
+          <div class="detalles-evento">
+            <div class="hora">9:30 PM</div>
+            <div class="evento">Cena</div>
+          </div>
+        </div>
+
+        <div class="paso-serpiente izquierda animar-elemento">
+          <div class="icono-wrapper-xv">
+            <svg viewBox="0 0 64 64"><use href="#ic-misa"/></svg>
+          </div>
+          <div class="detalles-evento">
+            <div class="hora">10:30 PM</div>
+            <div class="evento">Ceremonia</div>
+          </div>
+        </div>
+
+        <div class="paso-serpiente derecha animar-elemento">
+          <div class="icono-wrapper-xv">
+            <svg viewBox="0 0 64 64"><use href="#ic-vals"/></svg>
+          </div>
+          <div class="detalles-evento">
+            <div class="hora">11:00 PM</div>
+            <div class="evento">Vals con Familia</div>
+          </div>
+        </div>
+
+        <div class="paso-serpiente izquierda animar-elemento">
+          <div class="icono-wrapper-xv">
+            <svg viewBox="0 0 64 64"><use href="#ic-pastel"/></svg>
+          </div>
+          <div class="detalles-evento">
+            <div class="hora">12:00 AM</div>
+            <div class="evento">Corte de Pastel</div>
+          </div>
+        </div>
+
+        <div class="paso-serpiente derecha animar-elemento">
+          <div class="icono-wrapper-xv">
+            <svg viewBox="0 0 64 64"><use href="#ic-fiesta"/></svg>
+          </div>
+          <div class="detalles-evento">
+            <div class="hora">1:00 AM</div>
+            <div class="evento">Fiesta</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UBICACIÓN DEL LUGAR ============ -->
+  <section style="padding-top: 10px;">
+    <div class="tarjeta-arco-xv animar-elemento">
+      <svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="#F7EAAD" stroke-width="2.5" style="margin-bottom: 8px;">
+        <path d="M32 54 C32 54 50 38 50 24 C50 14 42 6 32 6 C22 6 14 14 14 24 C14 38 32 54 32 54 Z"/>
+        <circle cx="32" cy="24" r="7"/>
+      </svg>
+
+      <h3>Salón de Eventos</h3>
+      <p>El Torno<br>Santa Cruz, Bolivia.</p>
+      <div style="color:var(--dorado-brillo); font-family:'Cinzel', serif; margin-bottom: 20px; font-weight:700;">7:00 PM</div>
+      <a class="boton-xv" href="https://maps.google.com" target="_blank">Ver en Mapa</a>
+    </div>
+  </section>
+
+  <!-- ============ DETALLES Y CÓDIGO DE VESTIMENTA ============ -->
+  <section style="padding-bottom: 10px;">
+    <div class="script-elegante animar-elemento" style="margin-top: 10px;">Detalles Especiales</div>
+
+    <div class="bloque-detalle-xv animar-elemento">
+      <svg width="34" height="34" viewBox="0 0 64 64" fill="none" stroke="var(--dorado-oscuro)" stroke-width="2.5">
+        <path d="M16 16 L24 8 H40 L48 16 V56 H16 Z"/>
+        <path d="M28 8 V20 H36 V8"/>
+      </svg>
+      <h3>Vestimenta</h3>
+      <p style="font-weight: 600; color: var(--dorado-oscuro); margin-bottom: 4px;">Etiqueta / Formal Elegante</p>
+      <p>Se reserva el color <strong>Rosa Pastel</strong> exclusivamente para la quinceañera.</p>
+    </div>
+
+    <div class="bloque-detalle-xv animar-elemento">
+      <svg width="34" height="34" viewBox="0 0 64 64" fill="none" stroke="var(--dorado-oscuro)" stroke-width="2.5">
+        <rect x="12" y="20" width="40" height="32" rx="3"/>
+        <path d="M12 28 H52 M32 20 V52 M32 20 C32 20 22 20 22 14 C22 10 26 10 32 14 C38 10 42 10 42 14 C42 20 32 20 32 20 Z"/>
+      </svg>
+      <h3>Lluvia de Sobres</h3>
+      <p>Tu presencia es mi mejor regalo. Si deseas hacerme un presente, pongo a tu disposición la tradicional lluvia de sobres.</p>
+    </div>
+  </section>
+
+  <!-- ============ ÁLBUM DE FOTOS CON QR ============ -->
+  <section class="seccion-oscura-xv animar-elemento" style="padding: 40px 20px;">
+    <svg width="34" height="34" viewBox="0 0 64 64" fill="none" stroke="var(--dorado-brillo)" stroke-width="2.5">
+      <rect x="8" y="18" width="48" height="34" rx="4"/>
+      <circle cx="32" cy="35" r="9"/>
+      <path d="M22 18 L26 12 H38 L42 18"/>
+    </svg>
+    <div class="script-elegante dorado" style="font-size: 40px;">Álbum de Recuerdos</div>
+    <p style="margin: 0 10px 20px; font-size: 13px;">¡Ayúdame a capturar cada momento inolvidable! Escanea o toca el botón para subir tus fotos durante la fiesta.</p>
+    
+    <div class="qr-marco-xv">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://photos.google.com" alt="QR Álbum XV">
+    </div>
+    
+    <a class="boton-xv" href="https://photos.google.com" target="_blank">Subir Mis Fotos</a>
+  </section>
+
+  <!-- ============ CONFIRMACIÓN RSVP POR WHATSAPP ============ -->
+  <section class="animar-elemento" style="padding-top: 35px;">
+    <div class="script-elegante" style="font-size: 42px;">Confirma tu Asistencia</div>
+    <p style="margin-bottom: 25px; font-size: 13px; color: var(--texto-suave);">Por favor confirma tu presencia antes del 29 de Agosto para esperarte con mucho gusto.</p>
+
+    <div class="campo-xv">
+      <label>NOMBRE Y APELLIDO *</label>
+      <input type="text" id="rsvp-nombre" placeholder="Escribe tu nombre completo">
+    </div>
+
+    <div class="campo-xv">
+      <label>¿NOS ACOMPAÑARÁS? *</label>
+      <div class="opciones-xv">
+        <label><input type="radio" name="asistencia" value="¡Sí, ahí estaré para celebrar!" checked> ¡Sí, ahí estaré para celebrar! 🎉</label>
+        <label><input type="radio" name="asistencia" value="Lo siento, no podré asistir"> Lo siento, no podré asistir 💔</label>
+      </div>
+    </div>
+
+    <div class="campo-xv">
+      <label>MENSAJE PARA LA QUINCEAÑERA</label>
+      <input type="text" id="rsvp-mensaje" placeholder="Un lindo deseo para Kelly...">
+    </div>
+
+    <button class="enviar-btn-xv" type="button" onclick="enviarRSVP()">Confirmar por WhatsApp</button>
+  </section>
+
+  <footer>
+    KELLY IVETH • MIS 15 AÑOS<br>
+    <span style="font-size: 9px; opacity: 0.7;">5 DE SEPTIEMBRE, 2026</span>
+  </footer>
+
+</div>
+
+<!-- JAVASCRIPT DE LÓGICA E INTERACCIÓN -->
+<script>
+  // 1. Configuración de la Fecha del Evento
+  const fechaXV = new Date("2026-09-05T19:00:00");
+
+  function actualizarTimer() {
+    const ahora = new Date();
+    let diff = fechaXV - ahora;
+    if (diff < 0) diff = 0;
+
+    const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+    const segs = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('dias').textContent = String(dias).padStart(2, '0');
+    document.getElementById('horas').textContent = String(horas).padStart(2, '0');
+    document.getElementById('mins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('segs').textContent = String(segs).padStart(2, '0');
+  }
+  actualizarTimer();
+  setInterval(actualizarTimer, 1000);
+
+  // 2. Control de Audio y Reproductor
+  const audio = document.getElementById('musicaXV');
+  const btnPlay = document.getElementById('btnPlay');
+
+  function toggleMusica() {
+    if (audio.paused) {
+      audio.play().then(() => {
+        btnPlay.textContent = "⏸";
+      }).catch(err => console.log("Permiso de reproducción requerido:", err));
+    } else {
+      audio.pause();
+      btnPlay.textContent = "▶";
+    }
+  }
+
+  // 3. Apertura Interactiva al Hacer Clic en el Botón "15"
+  function abrirInvitacion() {
+    const pantalla = document.getElementById('pantalla-bienvenida');
+    if (pantalla.classList.contains('abriendo')) return;
+
+    // Destello y apertura de las dos mitades de la portada.
+    pantalla.classList.add('abriendo');
+
+    setTimeout(() => {
+      pantalla.classList.add('abierto');
+    }, 120);
+
+    // La música intenta iniciar después del toque del usuario.
+    audio.play().then(() => {
+      btnPlay.textContent = "⏸";
+    }).catch(() => {
+      btnPlay.textContent = "▶";
+    });
+
+    // Cuando termina la animación, queda visible la invitación interior.
+    setTimeout(() => {
+      pantalla.classList.add('ocultar');
+      document.body.classList.add('invitacion-abierta');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 1550);
+  }
+
+  // 4. Generador de Partículas Flotantes de Brillo
+  function crearParticulas() {
+    const contenedor = document.getElementById('pantalla-bienvenida');
+    const cantidad = 25;
+
+    for (let i = 0; i < cantidad; i++) {
+      const p = document.createElement('div');
+      p.classList.add('particula');
+      const tam = Math.random() * 6 + 2;
+      p.style.width = `${tam}px`;
+      p.style.height = `${tam}px`;
+      p.style.left = `${Math.random() * 100}vw`;
+      p.style.animationDuration = `${Math.random() * 4 + 4}s`;
+      p.style.animationDelay = `${Math.random() * 4}s`;
+      contenedor.appendChild(p);
+    }
+  }
+  window.addEventListener('DOMContentLoaded', crearParticulas);
+
+  // 5. Animaciones de Entrada al Desplazarse (Scroll)
+  const elementos = document.querySelectorAll('.animar-elemento, .paso-serpiente');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      } else {
+        e.target.classList.remove('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  elementos.forEach(el => observer.observe(el));
+
+  // 6. Envío de Asistencia por WhatsApp
+  function enviarRSVP() {
+    const nombre = document.getElementById('rsvp-nombre').value.trim();
+    const asistencia = document.querySelector('input[name="asistencia"]:checked').value;
+    const mensajeUser = document.getElementById('rsvp-mensaje').value.trim() || '¡Felicidades!';
+
+    if (!nombre) {
+      alert("Por favor, ingresa tu nombre completo.");
+      return;
+    }
+
+    const telefono = "+59163192700";
+    const texto = `¡Hola Kelly! 👑\n\nConfirmación para tus 15 Años:\n\n👤 *Nombre:* ${nombre}\n💌 *Asistencia:* ${asistencia}\n✨ *Mensaje:* ${mensajeUser}\n\n¡Espero con ansias celebrar contigo este gran día! 🎉`;
+
+    window.open(`https://api.whatsapp.com/send?phone=${telefono}&text=${encodeURIComponent(texto)}`, '_blank');
+  }
+</script>
+</body>
+</html>
